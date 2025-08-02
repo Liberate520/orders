@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package user;
+
+option java_package = "com.example.common.user";
+option java_outer_classname = "UserProto";
+
+import "google/protobuf/empty.proto";
+
+message UserCreatedEvent {
+  string email = 1;
+  string firstName = 2;
+  string lastName = 3;
+  string provider = 4;
+  string providerId = 5;
+}
+
+message UserRole {
+  string role = 1;
+}
+
+service UserService {
+  rpc createUser(UserCreatedEvent) returns (UserRole);
+}
