@@ -1,0 +1,14 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: user-service
+  liquibase:
+    change-log: classpath:db/changelog/changelog-master.yml
+  datasource:
+    url: jdbc:postgresql://localhost:5432/authdb
+    username: user
+    password: password
+grpc:
+  server:
+    port: 6565
